@@ -208,3 +208,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;le
   .top-link{display:none}
   .marquee span{font-size:12px;padding:14px 20px;gap:20px}
 }
+
+.social { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; }
+.social a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid currentColor; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+.social a:hover, .social a:focus-visible { opacity: 0.85; }
