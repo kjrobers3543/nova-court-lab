@@ -221,3 +221,6 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;le
 .gear-card p{margin:0;color:var(--muted);font-size:15px}
 .gear-cat{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink)!important}
 .gear-link{margin-top:auto;padding-top:8px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+
+.shop-price{font-family:var(--display);font-weight:800;font-size:20px;color:var(--navy)!important}
+#shop .gear-card{background:#fff}
