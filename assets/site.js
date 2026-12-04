@@ -40,5 +40,5 @@
   });
 })();
 
-// Amazon Associates: paste your tracking ID (e.g. novacourtlab-20) here once approved.
-(function(){var AMAZON_TAG='';if(!AMAZON_TAG)return;document.querySelectorAll('a[data-amz]').forEach(function(a){a.href='https://www.amazon.com/s?k='+encodeURIComponent(a.dataset.amz)+'&tag='+AMAZON_TAG;});})();
+// Amazon Associates tracking ID
+(function(){var AMAZON_TAG='novacourtlab-20';if(!AMAZON_TAG)return;document.querySelectorAll('a[data-amz]').forEach(function(a){a.href='https://www.amazon.com/s?k='+encodeURIComponent(a.dataset.amz)+'&tag='+AMAZON_TAG;});})();
