@@ -224,3 +224,5 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;le
 
 .shop-price{font-family:var(--display);font-weight:800;font-size:20px;color:var(--navy)!important}
 #shop .gear-card{background:#fff}
+#face-care .gear-card{background:#fff}
+#face-care .gear-note{background:#fff}
