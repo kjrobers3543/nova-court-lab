@@ -4,7 +4,7 @@ Static lead-magnet landing page for Nova Court Lab (Coach Kimberly Roberson), ho
 
 - `index.html`: hero + signup form (FormSubmit to kjrobers@gmail.com, adults/parents only)
 - `thank-you.html`: Letter + A4 PDF downloads and the Remote Training invite
-- `index.html#waitlist` + `waitlist-thanks.html`: Remote Training waitlist (FormSubmit to kjrobers@gmail.com) and its confirmation page
+- `index.html#waitlist` + `waitlist-thanks.html`: Remote Training waitlist (saves to the "Nova Court Lab Waitlist" Google Form in kjrobers@gmail.com, which emails new responses) and its confirmation page
 - Free call buttons: Nova Court Lab Google Calendar booking page on kjrobers@gmail.com. Do not use the insurance Calendly link here.
 - `downloads/`: printable tracker PDFs
 

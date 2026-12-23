@@ -43,14 +43,16 @@
 // Amazon Associates tracking ID
 (function(){var AMAZON_TAG='novacourtlab-20';if(!AMAZON_TAG)return;document.querySelectorAll('a[data-amz]').forEach(function(a){a.href='https://www.amazon.com/s?k='+encodeURIComponent(a.dataset.amz)+'&tag='+AMAZON_TAG;});})();
 
-// Waitlist form: preselect the plan, then validate (adults only)
+// Waitlist form: preselect the plan, validate (adults only), then save to the
+// "Nova Court Lab Waitlist" Google Form in kjrobers@gmail.com
 (function () {
   var form = document.getElementById('waitlist-form');
   if (!form) return;
   var err = document.getElementById('waitlist-err');
-  function pick(plan) {
-    Array.prototype.forEach.call(form.plan.options, function (o) {
-      if (plan && o.value === plan) form.plan.value = plan;
+  var plan = document.getElementById('wl_plan');
+  function pick(name) {
+    Array.prototype.forEach.call(plan.options, function (o) {
+      if (name && o.value === name) plan.value = name;
     });
   }
   pick(new URLSearchParams(location.search).get('plan'));
@@ -59,16 +61,28 @@
   });
   form.addEventListener('submit', function (ev) {
     var msg = '';
-    if (!form.first_name.value.trim()) msg = 'Please enter your first name.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) msg = 'Please enter a valid email address.';
-    else if (!form.plan.value) msg = 'Please choose a plan, or "Not sure yet."';
-    else if (!form.player_age_range.value) msg = 'Please choose a player age range.';
-    else if (!form.adult_or_guardian.checked) msg = 'Please confirm you are 18+ or a parent/guardian. Players under 18 should ask a parent to sign up.';
+    if (!document.getElementById('wl_name').value.trim()) msg = 'Please enter your first name.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('wl_email').value.trim())) msg = 'Please enter a valid email address.';
+    else if (!plan.value) msg = 'Please choose a plan, or "Not sure yet."';
+    else if (!document.getElementById('wl_age').value) msg = 'Please choose a player age range.';
+    else if (!document.getElementById('wl_adult').checked) msg = 'Please confirm you are 18+ or a parent/guardian. Players under 18 should ask a parent to sign up.';
     err.textContent = msg;
     err.classList.toggle('show', !!msg);
-    if (msg) { ev.preventDefault(); return; }
+    ev.preventDefault();
+    if (msg) return;
     var btn = form.querySelector('button[type=submit]');
+    var label = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = 'Sending…';
+    var done = function () { location.href = 'waitlist-thanks.html'; };
+    if (form._honey.value) { done(); return; }
+    var data = new URLSearchParams(new FormData(form));
+    data.delete('_honey');
+    fetch(form.action, { method: 'POST', mode: 'no-cors', body: data }).then(done, function () {
+      btn.disabled = false;
+      btn.innerHTML = label;
+      err.textContent = 'That didn\'t send. Please check your connection and try again.';
+      err.classList.add('show');
+    });
   });
 })();
