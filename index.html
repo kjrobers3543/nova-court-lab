@@ -182,7 +182,7 @@
             <li>Training tips by email</li>
             <li>7-day drill plan + sample videos (coming soon)</li>
           </ul>
-          <a class="btn btn-ghost" href="https://calendly.com/kroberson35/30min" target="_blank" rel="noopener">Book a free call</a>
+          <a class="btn btn-ghost" href="BOOKING_URL_PENDING" target="_blank" rel="noopener">Book a free call</a>
         </article>
 
         <article class="tier rv">
@@ -195,8 +195,9 @@
           </ul>
           <!-- STRIPE PLACEHOLDER: Video Library $19/mo.
                When the Stripe Payment Link exists, replace this href with it (e.g. https://buy.stripe.com/XXXX)
-               and change the label to "Join for $19/mo". Until then it goes to the waitlist / free call. -->
-          <a class="btn btn-navy" href="https://calendly.com/kroberson35/30min" data-stripe-placeholder="STRIPE_LINK_VIDEO_LIBRARY_19" target="_blank" rel="noopener">Join the waitlist / Book a free call</a>
+               and change the label to "Join for $19/mo". Until then it goes to the waitlist form. -->
+          <a class="btn btn-navy" href="#waitlist" data-plan="Video Library" data-stripe-placeholder="STRIPE_LINK_VIDEO_LIBRARY_19">Join the waitlist</a>
+          <a class="tier-alt" href="BOOKING_URL_PENDING" target="_blank" rel="noopener">or book a free call</a>
         </article>
 
         <article class="tier feat rv">
@@ -211,7 +212,8 @@
           </ul>
           <!-- STRIPE PLACEHOLDER: Remote Coaching $39/mo.
                Replace href with the Stripe Payment Link when available (e.g. https://buy.stripe.com/XXXX). -->
-          <a class="btn" href="https://calendly.com/kroberson35/30min" data-stripe-placeholder="STRIPE_LINK_REMOTE_COACHING_39" target="_blank" rel="noopener">Join the waitlist / Book a free call</a>
+          <a class="btn" href="#waitlist" data-plan="Remote Coaching" data-stripe-placeholder="STRIPE_LINK_REMOTE_COACHING_39">Join the waitlist</a>
+          <a class="tier-alt" href="BOOKING_URL_PENDING" target="_blank" rel="noopener">or book a free call</a>
         </article>
 
         <article class="tier rv">
@@ -226,12 +228,72 @@
           </ul>
           <!-- STRIPE PLACEHOLDER: Elite Film Study $99–149/mo (e.g. $99 ages 8–12, $149 high school).
                Replace href with the Stripe Payment Link(s) when available. Limited spots. -->
-          <a class="btn btn-navy" href="https://calendly.com/kroberson35/30min" data-stripe-placeholder="STRIPE_LINK_ELITE_99_149" target="_blank" rel="noopener">Join the waitlist / Book a free call</a>
+          <a class="btn btn-navy" href="#waitlist" data-plan="Elite Film Study" data-stripe-placeholder="STRIPE_LINK_ELITE_99_149">Join the waitlist</a>
+          <a class="tier-alt" href="BOOKING_URL_PENDING" target="_blank" rel="noopener">or book a free call</a>
         </article>
       </div>
       <p class="tier-note">Paid memberships are opening soon. Join the waitlist or book a free call to ask questions and hold a spot. Pricing for Elite Film Study depends on the player's level.</p>
     </div>
   </section>
+
+  <section class="sec sec-sand on-light" id="waitlist" aria-labelledby="waitlist-title">
+    <div class="wrap waitlist-grid">
+      <div>
+        <p class="kicker">Remote Training &middot; Waitlist</p>
+        <h2 class="h2" id="waitlist-title">Save your <span class="hot">player's spot</span></h2>
+        <p class="lede">Paid plans are opening soon. Join the free waitlist and Coach Kimberly will email you when your plan opens. No payment and no commitment.</p>
+        <p class="lede">Have questions first? Book a free 30-minute parent call.</p>
+        <p><a class="btn btn-ghost" href="BOOKING_URL_PENDING" target="_blank" rel="noopener">Book a free call</a></p>
+      </div>
+      <form class="card-form" action="https://formsubmit.co/kjrobers@gmail.com" method="POST" id="waitlist-form" novalidate>
+        <h3>Join the waitlist</h3>
+        <p class="sub">For parents, guardians and players 18+.</p>
+        <input type="hidden" name="_next" value="https://novacourtlab.com/waitlist-thanks.html">
+        <input type="hidden" name="_subject" value="New Nova Court Lab waitlist signup">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="source" value="Remote Training waitlist">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field">
+          <label for="wl_name">Your first name</label>
+          <input type="text" id="wl_name" name="first_name" autocomplete="given-name" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="wl_email">Your email</label>
+          <input type="email" id="wl_email" name="email" autocomplete="email" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="wl_plan">Plan you're interested in</label>
+          <select id="wl_plan" name="plan" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Video Library</option>
+            <option>Remote Coaching</option>
+            <option>Elite Film Study</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wl_age">Player age range</label>
+          <select id="wl_age" name="player_age_range" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>8–10</option>
+            <option>11–13</option>
+            <option>14–17</option>
+            <option>18+ (I'm the player)</option>
+          </select>
+          <p class="hint">Just a range. Please don't send your child's name or other details.</p>
+        </div>
+        <label class="consent" for="wl_adult">
+          <input type="checkbox" id="wl_adult" name="adult_or_guardian" value="Confirmed: 18+ or parent/guardian" required>
+          <span><strong>I am 18+ or a parent/guardian.</strong> This form is for adults only.</span>
+        </label>
+        <p class="form-err" id="waitlist-err" role="alert"></p>
+        <button class="btn btn-block" type="submit">Join the waitlist <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <p class="fineprint">We'll email you about Remote Training openings. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </section>
+
 
   <section class="sec sec-sand on-light" id="shop" aria-labelledby="shop-title">
     <div class="wrap">

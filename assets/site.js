@@ -42,3 +42,33 @@
 
 // Amazon Associates tracking ID
 (function(){var AMAZON_TAG='novacourtlab-20';if(!AMAZON_TAG)return;document.querySelectorAll('a[data-amz]').forEach(function(a){a.href='https://www.amazon.com/s?k='+encodeURIComponent(a.dataset.amz)+'&tag='+AMAZON_TAG;});})();
+
+// Waitlist form: preselect the plan, then validate (adults only)
+(function () {
+  var form = document.getElementById('waitlist-form');
+  if (!form) return;
+  var err = document.getElementById('waitlist-err');
+  function pick(plan) {
+    Array.prototype.forEach.call(form.plan.options, function (o) {
+      if (plan && o.value === plan) form.plan.value = plan;
+    });
+  }
+  pick(new URLSearchParams(location.search).get('plan'));
+  document.querySelectorAll('a[data-plan][href="#waitlist"]').forEach(function (a) {
+    a.addEventListener('click', function () { pick(a.dataset.plan); });
+  });
+  form.addEventListener('submit', function (ev) {
+    var msg = '';
+    if (!form.first_name.value.trim()) msg = 'Please enter your first name.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) msg = 'Please enter a valid email address.';
+    else if (!form.plan.value) msg = 'Please choose a plan, or "Not sure yet."';
+    else if (!form.player_age_range.value) msg = 'Please choose a player age range.';
+    else if (!form.adult_or_guardian.checked) msg = 'Please confirm you are 18+ or a parent/guardian. Players under 18 should ask a parent to sign up.';
+    err.textContent = msg;
+    err.classList.toggle('show', !!msg);
+    if (msg) { ev.preventDefault(); return; }
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+  });
+})();
