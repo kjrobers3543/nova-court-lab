@@ -1,3 +1,21 @@
+// Save a signup form to its Google Form, then show the next page
+function sendForm(form, err, next) {
+  var btn = form.querySelector('button[type=submit]');
+  var label = btn.innerHTML;
+  var done = function () { location.href = next; };
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  if (form._honey.value) { done(); return; }
+  var data = new URLSearchParams(new FormData(form));
+  data.delete('_honey');
+  fetch(form.action, { method: 'POST', mode: 'no-cors', body: data }).then(done, function () {
+    btn.disabled = false;
+    btn.innerHTML = label;
+    err.textContent = 'That didn\'t send. Please check your connection and try again.';
+    err.classList.add('show');
+  });
+}
+
 (function () {
   var y = document.getElementById('yr');
   if (y) y.textContent = new Date().getFullYear();
@@ -15,28 +33,27 @@
     els.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Signup form validation (adults only)
+  // Tracker signup: validate (adults only), then save to the
+  // "Nova Court Lab Tracker Signups" Google Form in kjrobers@gmail.com
   var form = document.getElementById('tracker-form');
   if (!form) return;
   var err = document.getElementById('form-err');
   form.addEventListener('submit', function (ev) {
     var msg = '';
-    var name = form.first_name.value.trim();
-    var email = form.email.value.trim();
+    var name = document.getElementById('first_name').value.trim();
+    var email = document.getElementById('email').value.trim();
     if (!name) msg = 'Please enter your first name.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = 'Please enter a valid email address.';
-    else if (!form.player_age_range.value) msg = 'Please choose a player age range.';
-    else if (!form.adult_or_guardian.checked) msg = 'Please confirm you are 18+ or a parent/guardian. Players under 18 should ask a parent to sign up.';
+    else if (!document.getElementById('age_range').value) msg = 'Please choose a player age range.';
+    else if (!document.getElementById('adult').checked) msg = 'Please confirm you are 18+ or a parent/guardian. Players under 18 should ask a parent to sign up.';
+    ev.preventDefault();
     if (msg) {
-      ev.preventDefault();
       err.textContent = msg;
       err.classList.add('show');
       return;
     }
     err.classList.remove('show');
-    var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
+    sendForm(form, err, 'thank-you.html');
   });
 })();
 
@@ -70,19 +87,6 @@
     err.classList.toggle('show', !!msg);
     ev.preventDefault();
     if (msg) return;
-    var btn = form.querySelector('button[type=submit]');
-    var label = btn.innerHTML;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    var done = function () { location.href = 'waitlist-thanks.html'; };
-    if (form._honey.value) { done(); return; }
-    var data = new URLSearchParams(new FormData(form));
-    data.delete('_honey');
-    fetch(form.action, { method: 'POST', mode: 'no-cors', body: data }).then(done, function () {
-      btn.disabled = false;
-      btn.innerHTML = label;
-      err.textContent = 'That didn\'t send. Please check your connection and try again.';
-      err.classList.add('show');
-    });
+    sendForm(form, err, 'waitlist-thanks.html');
   });
 })();
