@@ -235,3 +235,10 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;le
 .waitlist-grid h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
 .closer h1{font-size:clamp(34px,6vw,72px);font-weight:900;text-transform:uppercase;line-height:1}
 @media (max-width:880px){.waitlist-grid{grid-template-columns:1fr}}
+
+/* Training waiver notice */
+.waiver{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:28px;padding:24px 28px;background:#fff6ef;border:1px solid var(--orange);border-radius:var(--r-lg);scroll-margin-top:90px}
+.waiver h3{margin:0 0 8px;font-size:20px;line-height:1.25}
+.waiver p{margin:0 0 8px;font-size:16px;max-width:68ch}
+.waiver p:last-child{margin-bottom:0}
+@media (max-width:880px){.waiver{grid-template-columns:1fr;padding:22px 20px}.waiver .btn{width:100%}}
