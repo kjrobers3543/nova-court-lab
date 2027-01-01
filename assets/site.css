@@ -132,7 +132,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;le
 .tier{background:#fff;border:1.5px solid var(--sand-400);border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
 .tier:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(27,42,74,.45);border-color:var(--navy)}
 .tier.feat{border:2px solid var(--orange);position:relative}
-.tier.feat::before{content:"Most popular";position:absolute;top:-12px;left:20px;background:var(--orange);color:var(--navy-900);font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.tier.feat::before{content:"Live coaching starts here";position:absolute;top:-12px;left:20px;background:var(--orange);color:var(--navy-900);font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;padding:4px 10px;border-radius:4px}
 .tier h3{font-size:16px;text-transform:uppercase;letter-spacing:.03em}
 .price{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;margin:14px 0 4px}
 .price small{font-size:15px;font-weight:700;color:var(--muted)}
@@ -140,7 +140,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;le
 .tier ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;font-size:15px;line-height:1.4}
 .tier li{padding-left:20px;position:relative}
 .tier li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:var(--orange)}
-.tier .btn{margin-top:auto;font-size:13px;padding:13px 14px}
+.split-bill{margin:auto 0 16px;padding-top:12px;border-top:1px solid var(--sand-400);font-size:14px;line-height:1.4;font-weight:600;color:var(--ink)}
+.tier .btn{font-size:13px;padding:13px 14px}
 .tier-note{font-size:14px;color:var(--muted);margin:20px 0 0}
 
 /* FAQ */

@@ -9,5 +9,5 @@ Static lead-magnet landing page for Nova Court Lab (Coach Kimberly Roberson), ho
 - `downloads/`: printable tracker PDFs and the training liability waiver (linked from `index.html#waiver`, the FAQ and `waitlist-thanks.html`)
 
 ## To do
-- Stripe Payment Links: search `STRIPE PLACEHOLDER` / `data-stripe-placeholder` in `thank-you.html` and replace the waitlist hrefs when the links exist.
+- Plan checkout: every paid plan goes to the waitlist for now. App memberships will bill through Apple/Google and live calls through Stripe; each card shows the split. Update the plan cards in both `index.html` and `thank-you.html`.
 - Forms: each input's `entry.N` name in `index.html` must match its question in the Google Form.
